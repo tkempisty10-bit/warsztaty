@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PERFECT BODY</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    color:white;
+
+    background:
+    radial-gradient(circle at top left,#1e3a8a,transparent 40%),
+    radial-gradient(circle at bottom right,#0f766e,transparent 40%),
+    linear-gradient(135deg,#020617,#0f172a,#111827);
+}
+
+/* HEADER */
+
+header{
+    text-align:center;
+    padding:50px 20px;
+}
+
+header h1{
+    font-size:70px;
+    font-weight:800;
+
+    background:linear-gradient(90deg,#38bdf8,#22c55e);
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+header p{
+    opacity:0.8;
+    margin-top:10px;
+    font-size:18px;
+}
+
+/* CONTAINER */
+
+.container{
+    width:95%;
+    max-width:1300px;
+    margin:auto;
+    padding-bottom:50px;
+}
+
+/* CARD */
+
+.card{
+    background:rgba(30,41,59,0.65);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:30px;
+    padding:30px;
+    margin-bottom:25px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.4);
+}
+
+/* FORM */
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+}
+
+input,
+select,
+button{
+    padding:16px;
+    border:none;
+    border-radius:18px;
+    font-size:16px;
+}
+
+input,
+select{
+    background:#111827;
+    color:white;
+}
+
+button{
+    background:linear-gradient(135deg,#0ea5e9,#2563eb);
+    color:white;
+    cursor:pointer;
+    font-weight:700;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.03);
+}
+
+/* RESULT */
+
+.result-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-top:30px;
+}
+
+.result-card{
+    background:linear-gradient(145deg,#111827,#1e293b);
+    border-radius:25px;
+    padding:25px;
+    overflow:hidden;
+}
+
+.big{
+    font-size:44px;
+    font-weight:800;
+}
+
+.green{color:#22c55e;}
+.blue{color:#38bdf8;}
+
+/* BMI */
+
+.bmi-ring{
+    width:140px;
+    height:140px;
+    border-radius:50%;
+
+    background:
+    conic-gradient(
+    #22c55e 0deg,
+    #38bdf8 calc(var(--percent)*1deg),
+    #1e293b 0deg);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:auto;
+}
+
+.bmi-inner{
+    width:105px;
+    height:105px;
+    background:#0f172a;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+}
+
+.bmi-inner span{
+    font-size:34px;
+    font-weight:800;
+}
+
+/* MAKRO */
+
+.macros{
+    margin-top:25px;
+}
+
+.macro{
+    margin-bottom:20px;
+}
+
+.bar{
+    width:100%;
+    height:16px;
+    background:#0f172a;
+    border-radius:30px;
+    overflow:hidden;
+    margin-top:8px;
+}
+
+.fill{
+    height:100%;
+}
+
+.protein{background:#22c55e;}
+.carbs{background:#38bdf8;}
+.fat{background:#f59e0b;}
+
+/* DAYS */
+
+.days-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:15px;
+}
+
+.day-btn{
+    background:rgba(255,255,255,0.05);
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.day-btn:hover{
+    background:#0ea5e9;
+    transform:scale(1.05);
+}
+
+/* WORKOUT */
+
+.workout-screen{
+    position:fixed;
+    inset:0;
+    background:rgba(2,6,23,0.98);
+    display:none;
+    flex-direction:column;
+    padding:20px;
+    z-index:9999;
+}
+
+.workout-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.close-btn{
+    background:red;
+}
+
+.workout-content{
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:20px;
+}
+
+.video-box{
+    width:100%;
+    background:#000;
+    border-radius:25px;
+    overflow:hidden;
+}
+
+.video-box iframe{
+    width:100%;
+    height:450px;
+    border:none;
+}
+
+.exercise-info-box{
+    background:#1e293b;
+    border-radius:25px;
+    padding:30px;
+    text-align:center;
+}
+
+.timer{
+    font-size:80px;
+    font-weight:800;
+    color:#22c55e;
+    margin:30px 0;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+    .workout-content{
+        grid-template-columns:1fr;
+    }
+
+    .video-box iframe{
+        height:250px;
+    }
+
+    header h1{
+        font-size:46px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>PERFECT BODY</h1>
+    <p>Inteligentna aplikacja fitness 🔥</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>📊 BMI + CPM + MAKRO</h2>
+
+<br>
+
+<div class="form-grid">
+
+<input id="weight" type="number" placeholder="Waga (kg)">
+<input id="height" type="number" placeholder="Wzrost (cm)">
+<input id="age" type="number" placeholder="Wiek">
+
+<select id="gender">
+<option value="male">Mężczyzna</option>
+<option value="female">Kobieta</option>
+</select>
+
+<select id="activity">
+<option value="1.2">Siedzący tryb</option>
+<option value="1.4">Lekka aktywność</option>
+<option value="1.6">Aktywny</option>
+<option value="1.8">Trening 5x+</option>
+</select>
+
+<select id="goal">
+<option value="cut">Redukcja</option>
+<option value="maintain">Utrzymanie</option>
+<option value="bulk">Masa</option>
+</select>
+
+<button onclick="calc()">
+Oblicz AI
+</button>
+
+</div>
+
+<div id="result"></div>
+
+</div>
+
+<div class="card">
+
+<h2>🏋️ 30 DNI TRENINGU</h2>
+
+<br>
+
+<div class="days-grid" id="days"></div>
+
+</div>
+
+</div>
+
+<!-- WORKOUT -->
+
+<div class="workout-screen" id="workout">
+
+<div class="workout-top">
+
+<h2 id="title"></h2>
+
+<button class="close-btn" onclick="closeW()">
+X
+</button>
+
+</div>
+
+<div class="workout-content">
+
+<div class="video-box">
+
+<iframe
+id="video"
+src=""
+loading="lazy"
+referrerpolicy="strict-origin-when-cross-origin"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+allowfullscreen>
+</iframe>
+
+</div>
+
+<div class="exercise-info-box">
+
+<h1 id="exTitle"></h1>
+
+<p id="exInfo"></p>
+
+<div class="timer" id="timer">
+60
+</div>
+
+<button onclick="start()">
+▶ START
+</button>
+
+<button onclick="nextExercise()">
+⏭ NEXT
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* BMI */
+
+function calc(){
+
+    let w = +weight.value;
+    let h = +height.value;
+    let a = +age.value;
+
+    if(!w || !h || !a){
+        alert("Uzupełnij wszystkie dane");
+        return;
+    }
+
+    let bmi = (w / ((h/100)**2)).toFixed(1);
+
+    let bmiText="";
+
+    if(bmi<18.5) bmiText="Niedowaga";
+    else if(bmi<25) bmiText="Forma 👍";
+    else if(bmi<30) bmiText="Nadwaga";
+    else bmiText="Otyłość";
+
+    let bmr =
+        10*w +
+        6.25*h -
+        5*a +
+        (gender.value==="male" ? 5 : -161);
+
+    let cpm = bmr * activity.value;
+
+    if(goal.value==="cut") cpm -= 300;
+    if(goal.value==="bulk") cpm += 300;
+
+    cpm = Math.round(cpm);
+
+    let protein = Math.round(w*2);
+    let fat = Math.round(w*1);
+
+    let carbs =
+    Math.round(
+        (cpm - (protein*4 + fat*9))/4
+    );
+
+    let percent =
+    Math.min((bmi/40)*360,360);
+
+    result.innerHTML = `
+    <div class="result-grid">
+
+    <div class="result-card">
+    <h3>📊 BMI</h3>
+
+    <div class="bmi-ring" style="--percent:${percent}">
+    <div class="bmi-inner">
+    <span>${bmi}</span>
+    <small>${bmiText}</small>
+    </div>
+    </div>
+
+    </div>
+
+    <div class="result-card">
+    <h3>🔥 Kalorie</h3>
+    <div class="big blue">${cpm}</div>
+    <p>kcal / dzień</p>
+    </div>
+
+    <div class="result-card">
+    <h3>🎯 Cel</h3>
+
+    <div class="big green">
+    ${
+        goal.value==="cut"
+        ? "REDUKCJA"
+        : goal.value==="bulk"
+        ? "MASA"
+        : "FIT"
+    }
+    </div>
+
+    </div>
+
+    </div>
+    `;
+}
+
+/* EXERCISES */
+
+const ex = [
+
+{
+t:"Pompki",
+i:"3 serie x 15 powtórzeń",
+v:"https://www.youtube-nocookie.com/embed/IODxDxX7oi4"
+},
+
+{
+t:"Przysiady",
+i:"4 serie x 20 powtórzeń",
+v:"https://www.youtube-nocookie.com/embed/aclHkVaku9U"
+},
+
+{
+t:"Plank",
+i:"60 sekund",
+v:"https://www.youtube-nocookie.com/embed/pSHjTRCQxIw"
+},
+
+{
+t:"Burpees",
+i:"3 serie x 12",
+v:"https://www.youtube-nocookie.com/embed/dZgVxmf6jkA"
+}
+
+];
+
+/* PLAN */
+
+let plan=[];
+
+for(let i=1;i<=30;i++){
+
+    plan.push({
+        d:i,
+        e:[...ex]
+    });
+
+}
+
+plan.forEach(d=>{
+
+    days.innerHTML += `
+    <div class="day-btn" onclick="openD(${d.d})">
+    🔥 Dzień ${d.d}
+    </div>
+    `;
+
+});
+
+/* WORKOUT */
+
+let cd=0;
+let ce=0;
+
+let t=60;
+let ti;
+
+function openD(d){
+
+    cd=d-1;
+    ce=0;
+
+    workout.style.display="flex";
+
+    show();
+
+}
+
+function closeW(){
+
+    workout.style.display="none";
+
+    video.src="";
+
+    clearInterval(ti);
+
+}
+
+function show(){
+
+    clearInterval(ti);
+
+    let x=plan[cd].e[ce];
+
+    title.innerText =
+    "🔥 Dzień " + plan[cd].d;
+
+    exTitle.innerText=x.t;
+
+    exInfo.innerText=x.i;
+
+    timer.innerText=60;
+
+    t=60;
+
+    video.src = "";
+
+    setTimeout(()=>{
+
+        video.src =
+        x.v +
+        "?autoplay=1&rel=0&modestbranding=1";
+
+    },100);
+
+}
+
+function nextExercise(){
+
+    ce++;
+
+    if(ce>=plan[cd].e.length){
+
+        alert("🔥 Trening zakończony!");
+
+        ce=0;
+    }
+
+    show();
+
+}
+
+/* TIMER */
+
+function start(){
+
+    clearInterval(ti);
+
+    ti=setInterval(()=>{
+
+        t--;
+
+        timer.innerText=t;
+
+        if(t<=0){
+
+            clearInterval(ti);
+
+            alert("⏰ Koniec ćwiczenia!");
+
+        }
+
+    },1000);
+
+}
+
+</script>
+
+</body>
+</html>
